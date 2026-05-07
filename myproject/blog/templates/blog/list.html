@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Blogs</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            padding: 40px;
+        }
+
+        .container{
+            width: 700px;
+            margin: auto;
+        }
+
+        h1{
+            text-align: center;
+            color: #222;
+            margin-bottom: 30px;
+        }
+
+        .create-btn{
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .create-btn:hover{
+            background-color: #1d4ed8;
+        }
+
+        .blog-card{
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .blog-card:hover{
+            transform: translateY(-5px);
+        }
+
+        .blog-card a{
+            text-decoration: none;
+            color: #111;
+        }
+
+        .blog-card h3{
+            margin: 0;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1> My Blogs</h1>
+
+    <a href="/create/" class="create-btn">+ Create New Blog</a>
+
+    {% for blog in blogs %}
+
+    <div class="blog-card">
+
+        <a href="/blog/{{ blog.id }}/">
+
+            <h3>{{ blog.title }}</h3>
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
